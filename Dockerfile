@@ -6,5 +6,5 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Stage 2: Run the WAR file on Payara Server (GlassFish 5 compatible)
-FROM payara/server-full:5.2022.5-jdk8
+FROM payara/server-full:5.2022.5
 COPY --from=build /app/target/tss-connect.war ${DEPLOY_DIR}/ROOT.war
